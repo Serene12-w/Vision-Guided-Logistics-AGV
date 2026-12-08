@@ -72,11 +72,11 @@ We designed the chassis, arm, tray, and vision system as separate modules.
 ## 团队 Team
 
 - **Zhiqian Xu（徐至谦）** · **组长 / Team Lead**
-- 翁嘉盛
-- 陆锦阳
-- 张睿
-- 张欣玥
-- 耿可
+- Jiasheng Weng（翁嘉盛）
+- Jinyang Lu（陆锦阳）
+- Rui Zhang（张睿）
+- Xinyue Zhang（张欣玥）
+- Ke Geng（耿可）
 
 ## 许可证 License
 
