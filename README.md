@@ -3,9 +3,9 @@
 <p align="center">遥控全向物流搬运车</p>
 
 <p align="center">
-  <a href="#简体中文">简体中文</a> ·
-  <a href="#english">English</a> ·
-  <a href="#团队-team">团队 / Team</a> ·
+  <a href="#简体中文">简体中文</a> |
+  <a href="#english">English</a> |
+  <a href="#团队-team">团队 / Team</a> |
   <a href="#实物照片-robot-photos">实物照片 / Photos</a>
 </p>
 
@@ -40,9 +40,9 @@
 
 ### 项目文件
 
-- [ESP32 固件](Esp32_code/) · C++、Arduino 与 PlatformIO，控制底盘、机械臂和物料盘，支持蓝牙手柄输入。v3.2.2 支持视觉辅助夹取入仓，放置由手柄逐步确认并手动瞄准，放置参数仍需实车校准。[版本说明](Esp32_code/version/3.2.2.md)
-- [树莓派视觉程序](Pi5_code/main.py) · Python、OpenCV、NumPy 与 pySerial。使用 `--no-serial` 可单独调试相机。
-- [SolidWorks 模型](Structure/) · 整车、底盘、机械臂及物料盘装配体与零件。[整车装配体](Structure/物流小车_v6.SLDASM)
+- [ESP32 固件](Esp32_code/) 用 C++ 编写，采用 Arduino 框架，通过 PlatformIO 构建。固件接收蓝牙手柄输入，控制底盘、机械臂和物料盘。v3.2.2 支持视觉辅助夹取入仓。放置时用手柄手动瞄准并逐步确认，参数仍需实车校准。[版本说明](Esp32_code/version/3.2.2.md)
+- [树莓派视觉程序](Pi5_code/main.py) 用 Python 编写，依赖 OpenCV、NumPy 和 pySerial。使用 `--no-serial` 可单独调试相机。
+- [SolidWorks 模型](Structure/) 包含整车、底盘、机械臂及物料盘的装配体与零件。[整车装配体](Structure/物流小车_v6.SLDASM)
 
 ## English
 
@@ -65,13 +65,13 @@ We designed the chassis, arm, tray, and vision system as separate modules.
 
 ### Project Files
 
-- [ESP32 firmware](Esp32_code/) · C++, Arduino, and PlatformIO for chassis, arm, and tray control with Bluetooth gamepad input. Firmware v3.2.2 supports vision-assisted pickup and onboard storage. Placement uses step-by-step gamepad confirmation and manual aiming. Placement settings still need calibration on the robot. [Release notes](Esp32_code/version/3.2.2.md)
-- [Raspberry Pi vision program](Pi5_code/main.py) · Python, OpenCV, NumPy, and pySerial. Use `--no-serial` to test the camera separately.
-- [SolidWorks models](Structure/) · Full robot, chassis, arm, and tray assemblies and parts. [Full robot assembly](Structure/物流小车_v6.SLDASM)
+- The [ESP32 firmware](Esp32_code/) uses C++ and the Arduino framework and builds with PlatformIO. It reads the Bluetooth gamepad and controls the chassis, arm, and tray. Version 3.2.2 supports vision-assisted pickup and onboard storage. During placement, we aim and confirm each step with the gamepad. The placement settings still need calibration on the robot. [Release notes](Esp32_code/version/3.2.2.md)
+- The [Raspberry Pi vision program](Pi5_code/main.py) uses Python, OpenCV, NumPy, and pySerial. Run it with `--no-serial` to test the camera on its own.
+- The [SolidWorks models](Structure/) include assemblies and parts for the robot, chassis, arm, and tray. [Full robot assembly](Structure/物流小车_v6.SLDASM)
 
 ## 团队 Team
 
-- **Zhiqian Xu（徐至谦）** · **组长 / Team Lead**
+- **Zhiqian Xu（徐至谦）**（组长 / Team Lead）
 - Jiasheng Weng（翁嘉盛）
 - Jinyang Lu（陆锦阳）
 - Rui Zhang（张睿）
