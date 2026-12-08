@@ -16,7 +16,9 @@
 
 ## 简体中文
 
-华南理工大学 2026 年春季《工程创新训练 III（设计与制造）》物流车比赛项目，由 2024 级机器人工程专业第六组设计和制作。操作者用蓝牙手柄控制小车移动，拾取时用视觉辅助机械臂对准物料，放置时用手柄手动瞄准并逐步确认。底盘、机械臂、物料盘和视觉系统采用模块化设计，海报记录的整车硬件成本约为人民币 2,500 元。
+我们是华南理工大学 2024 级机器人工程专业第六组。2026 年春季，我们在《工程创新训练 III（设计与制造）》课上做了这辆小车，带它参加了物流搬运比赛。
+
+比赛时，我们用蓝牙手柄把小车开到物料旁边，夹取前用相机帮忙对准。夹起来的物料先放在车上的料盘里。到了放置区，我们再用手柄瞄准同色靶环，一步步把物料放好。底盘、机械臂、料盘和视觉系统都做成了独立模块。整车硬件成本约为人民币 2,500 元。
 
 ### 比赛规则简述
 
@@ -41,7 +43,9 @@
 
 ## English
 
-Group 6 of the 2024 Robotics Engineering cohort at South China University of Technology designed and built this robot for the Spring 2026 Engineering Innovation Training III (Design and Manufacturing) logistics robot competition. The operator drives with a Bluetooth gamepad. Computer vision helps align the gripper during pickup, and the operator aims and confirms each placement step with the gamepad. The chassis, arm, tray, and vision system are modular. The project poster reports a total hardware cost of approximately CNY 2,500.
+We're Group 6 from the 2024 Robotics Engineering cohort at South China University of Technology. We built this robot in spring 2026 for the logistics competition in our Engineering Innovation Training III (Design and Manufacturing) course.
+
+On the course, we drive up to an item with a Bluetooth gamepad. The camera helps us line up the gripper for pickup. We carry the items in the onboard tray, then use the gamepad to aim at the matching ring and place each item one step at a time. We built the chassis, arm, tray, and vision system as separate modules. The whole robot cost about CNY 2,500 in hardware.
 
 ### Competition Rules at a Glance
 
