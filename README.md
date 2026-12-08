@@ -1,52 +1,73 @@
-# 视觉引导智能物流搬运车 | Vision-Guided Logistics AGV
+<h1 align="center">Vision-Guided Logistics AGV</h1>
 
-[简体中文](#简体中文) · [English](#english)
+<p align="center">视觉引导智能物流搬运车</p>
 
 <p align="center">
-  <img src="1.jpg" alt="物流搬运车实物照片一 / Robot prototype photo 1" width="48%">
-  <img src="2.jpg" alt="物流搬运车实物照片二 / Robot prototype photo 2" width="48%">
+  <a href="#简体中文">简体中文</a> ·
+  <a href="#english">English</a> ·
+  <a href="#团队-team">团队 / Team</a> ·
+  <a href="#项目海报-project-poster">海报 / Poster</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/robot-on-course.jpg" alt="赛场上的物流车 / Robot on the competition course" width="35%">
+  <img src="docs/images/robot-overhead.jpg" alt="机械臂和环形物料盘俯视图 / Overhead view of the arm and rotary tray" width="35%">
 </p>
 
 ## 简体中文
 
-这是华南理工大学 2026 年春季《工程创新训练 III（设计与制造）》物流车比赛项目，由 2024 级机器人工程专业第六组设计和制作。小车将全向移动、视觉识别、夹取和车载物料存取集成在同一平台上。底盘、机械臂、物料盘和视觉系统采用模块化设计，海报记录的整车硬件成本约为人民币 2,500 元。
+华南理工大学 2026 年春季《工程创新训练 III（设计与制造）》物流车比赛项目，由 2024 级机器人工程专业第六组设计和制作。小车用视觉定位物料，靠全向底盘和机械臂完成夹取与搬运，并在车上暂存物料。底盘、机械臂、物料盘和视觉系统采用模块化设计，海报记录的整车硬件成本约为人民币 2,500 元。
 
-### 系统设计
+### 技术设计
 
-- **底盘**采用麦克纳姆轮实现全向移动，并通过悬挂、配重和辅助万向轮改善各轮接地与车身稳定性。
-- **抓取与存储**采用自研三自由度机械臂，Z 轴由丝杠驱动，径向轴由同步带驱动。单一进料口、单一出料口的环形物料盘最多可存放 9 件物料。
-- **视觉**由树莓派 5 搭配广角相机运行 OpenCV。物料检测结合 CLAHE、霍夫圆检测、距离变换和移动平均滤波。放置靶标检测使用形态学梯度、同心圆聚类和环形 HSV 采样。
-- **电控**由 ESP32 协调底盘、机械臂和物料盘，经自定义串口协议与树莓派交换指令和坐标偏差。九台闭环步进电机共用一条总线，采用位置、速度、电流三环 PID。自研分电板由 24 V 锂电池供电，提供 24 V 和 12 V 两路输出，并集成过流保护和总电源急停。
+- **全向底盘。** 麦克纳姆轮配合悬挂、配重和辅助万向轮，改善车轮接地与车身稳定性。
+- **抓取与存储。** 自研三自由度机械臂使用 Z 轴丝杠和径向同步带。环形物料盘设有独立的进料口与出料口，最多可存放 9 件物料。
+- **视觉识别。** 树莓派 5 与广角相机运行两条 OpenCV 检测流程。物料检测使用 CLAHE、霍夫圆检测、距离变换和移动平均滤波。放置靶标检测使用形态学梯度、同心圆聚类和环形 HSV 采样。
+- **运动控制与供电。** ESP32 通过自定义串口协议与树莓派交换指令和坐标偏差。九台闭环步进电机共用总线，采用位置、速度、电流三环 PID。自研分电板由 24 V 锂电池供电，提供 24 V 和 12 V 两路输出，集成过流保护和总电源急停。
 
-### 仓库内容
+### 项目文件
 
-- [ESP32 固件](Esp32_code/) 使用 C++、Arduino 和 PlatformIO，包含底盘控制、蓝牙手柄输入和任务调度。当前版本支持视觉对准后夹取入仓，出仓放置由手柄逐步确认并手动瞄准。放置参数仍需实车校准。详见 [v3.2.2 更新记录](Esp32_code/version/3.2.2.md)。
-- [树莓派视觉程序](Pi5_code/main.py) 使用 Python、OpenCV 和 NumPy 检测物料与靶标，通过 pySerial 与 ESP32 通信，支持 `--no-serial` 相机调试模式。
-- [SolidWorks 机械设计](Structure/) 包含整车、底盘、机械臂及物料盘装配体和零件，可从 `Structure/物流小车_v6.SLDASM` 打开整车装配体。
+- [ESP32 固件](Esp32_code/) · C++、Arduino 与 PlatformIO，控制底盘、机械臂和物料盘，支持蓝牙手柄输入。v3.2.2 支持视觉辅助夹取入仓，放置由手柄逐步确认并手动瞄准，放置参数仍需实车校准。[版本说明](Esp32_code/version/3.2.2.md)
+- [树莓派视觉程序](Pi5_code/main.py) · Python、OpenCV、NumPy 与 pySerial。使用 `--no-serial` 可单独调试相机。
+- [SolidWorks 模型](Structure/) · 整车、底盘、机械臂及物料盘装配体与零件。[整车装配体](Structure/物流小车_v6.SLDASM)
 
 ## English
 
-This smart logistics AGV was designed and built by Group 6 of the 2024 Robotics Engineering cohort at South China University of Technology for the Spring 2026 Engineering Innovation Training III (Design and Manufacturing) logistics robot competition. The robot integrates omnidirectional motion, computer vision, gripping, and onboard material storage. The chassis, arm, tray, and vision system are modular. The project poster reports a total hardware cost of approximately CNY 2,500.
+Group 6 of the 2024 Robotics Engineering cohort at South China University of Technology designed and built this AGV for the Spring 2026 Engineering Innovation Training III (Design and Manufacturing) logistics robot competition. It locates items with computer vision, picks them with a robotic arm, and transports them in an onboard tray. The chassis, arm, tray, and vision system are modular. The project poster reports a total hardware cost of approximately CNY 2,500.
 
-### System Design
+### Technical Design
 
-- **Chassis.** Mecanum wheels provide omnidirectional movement. Suspension, counterweights, and auxiliary ball casters help maintain wheel contact and improve stability.
-- **Picking and storage.** The custom three-degree-of-freedom arm uses a lead screw for vertical travel and a timing belt for radial travel. A ring-shaped tray with one inlet and one outlet stores up to nine items.
-- **Vision.** A Raspberry Pi 5 and wide-angle camera run two OpenCV detection pipelines. Item detection combines CLAHE, Hough circle detection, distance transforms, and moving-average filtering. Placement-target detection uses morphological gradients, concentric-circle clustering, and ring-shaped HSV sampling.
-- **Electronics and control.** An ESP32 coordinates the chassis, arm, and tray and exchanges commands and position offsets with the Raspberry Pi over a custom serial protocol. Nine closed-loop stepper motors share a bus and use cascaded position, speed, and current PID loops. The custom power distribution PCB takes power from a 24 V lithium battery, provides 24 V and 12 V rails, and integrates overcurrent protection and a main power emergency stop.
+- **Omnidirectional chassis.** Mecanum wheels, suspension, counterweights, and auxiliary ball casters help maintain wheel contact and improve stability.
+- **Picking and storage.** The custom three-degree-of-freedom arm uses a lead screw for vertical travel and a timing belt for radial travel. The ring-shaped tray has a dedicated inlet and outlet and holds up to nine items.
+- **Vision.** A Raspberry Pi 5 and wide-angle camera run two OpenCV detection pipelines. Item detection uses CLAHE, Hough circle detection, distance transforms, and moving-average filtering. Placement-target detection uses morphological gradients, concentric-circle clustering, and ring-shaped HSV sampling.
+- **Motion control and power.** An ESP32 exchanges commands and position offsets with the Raspberry Pi over a custom serial protocol. Nine closed-loop stepper motors share a bus and use cascaded position, speed, and current PID loops. A custom power distribution PCB runs from a 24 V lithium battery and provides 24 V and 12 V rails with overcurrent protection and a main power emergency stop.
 
-### Repository Contents
+### Project Files
 
-- [ESP32 firmware](Esp32_code/) uses C++, Arduino, and PlatformIO for chassis control, Bluetooth gamepad input, and task coordination. The current firmware uses vision to align and pick items for storage. Retrieval and placement require step-by-step gamepad confirmation and manual aiming. Placement settings still need calibration on the robot. See the [v3.2.2 release notes](Esp32_code/version/3.2.2.md).
-- [Raspberry Pi vision program](Pi5_code/main.py) uses Python, OpenCV, and NumPy to detect items and placement targets, and pySerial to communicate with the ESP32. The `--no-serial` flag enables camera testing without the ESP32 connection.
-- [SolidWorks mechanical design](Structure/) includes the full robot, chassis, arm, and tray assemblies and parts. Open `Structure/物流小车_v6.SLDASM` for the full assembly.
+- [ESP32 firmware](Esp32_code/) · C++, Arduino, and PlatformIO for chassis, arm, and tray control with Bluetooth gamepad input. Firmware v3.2.2 supports vision-guided picking and storage. Placement uses step-by-step gamepad confirmation and manual aiming. Placement settings still need calibration on the robot. [Release notes](Esp32_code/version/3.2.2.md)
+- [Raspberry Pi vision program](Pi5_code/main.py) · Python, OpenCV, NumPy, and pySerial. Use `--no-serial` to test the camera separately.
+- [SolidWorks models](Structure/) · Full robot, chassis, arm, and tray assemblies and parts. [Full robot assembly](Structure/物流小车_v6.SLDASM)
 
-## 项目海报 | Project Poster
+## 团队 Team
 
-[查看公开版 PDF / View public PDF](Poster-public.pdf)
+- **Zhiqian Xu（徐至谦）** · **组长 / Team Lead**
+- 翁嘉盛
+- 陆锦阳
+- 张睿
+- 张欣玥
+- 耿可
 
-![项目海报，含视觉流程、分电板和机械装配图 / Project poster showing the vision pipeline, power distribution PCB, and mechanical assemblies](Poster-public-preview.jpg)
+## 项目海报 Project Poster
 
-## 许可证 | License
+[查看 PDF / View PDF](docs/project-poster.pdf)
 
-本项目采用 GNU GPL v3.0 许可证。This project is licensed under the GNU GPL v3.0. [LICENSE](LICENSE)
+<details>
+<summary>展开海报预览 / Show poster preview</summary>
+
+![项目海报 / Project poster](docs/images/project-poster.jpg)
+
+</details>
+
+## 许可证 License
+
+[GNU General Public License v3.0](LICENSE)
